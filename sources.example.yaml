@@ -1,0 +1,13 @@
+# Copy to sources.yaml and put in your own links.
+# language: yo, ig, ha, pcm, en (used later to pick the ASR model)
+sources:
+  # One video
+  - type: youtube
+    url: https://www.youtube.com/watch?v=VIDEO_ID
+    language: yo
+
+  # A playlist or a channel: take the first 3 videos
+  - type: youtube
+    url: https://www.youtube.com/@SomeChannel/videos
+    language: pcm
+    max_items: 3

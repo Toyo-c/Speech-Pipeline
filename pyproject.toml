@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "naija-speech-pipeline"
+version = "0.1.0"
+description = "Collect audio from the web, split it by speaker, cut it into <=30s chunks and transcribe it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# Step 1 only needs these. Later steps add more.
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.5",
+    "typer>=0.12",
+    "python-dotenv>=1.0",
+    "yt-dlp>=2024.8.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "black>=24.4", "mypy>=1.10", "types-PyYAML"]
+
+[project.scripts]
+nsp = "nsp.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nsp"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
